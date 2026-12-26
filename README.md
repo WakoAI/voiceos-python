@@ -10,7 +10,7 @@ Give **OS1** a screenshot and a command. Get back one proposed action in the scr
 
 ## Try it in 10 seconds
 
-Install the **1.0 GitHub preview** with Python 3.9 or newer and Git. The PyPI release still serves the previous API.
+Install the **0.9 GitHub preview** with Python 3.9 or newer and Git. The PyPI release still serves the previous API.
 
 ```sh
 python -m pip install git+https://github.com/WakoAI/voiceos-python.git
@@ -18,7 +18,7 @@ python -m voiceos demo
 ```
 
 ```text
-  ◉  VoiceOS   OS1   v1.0.0   Offline example
+  ◉  VoiceOS   OS1   v0.9.0   Offline example
 
   Select seat 12A.
 
@@ -121,7 +121,7 @@ Catch `OS1Error` to inspect `code`, HTTP `status` and optional `retry_after` in 
 
 ## Upgrading from 0.8
 
-Version 1.0 is an OS1-only rewrite for Python. Existing phone, agent and conversation clients must stay pinned to `voiceos==0.8.1.3` until migrated. The 1.0 SDK exposes no transcription-only endpoint.
+Version 0.9 is an OS1-only rewrite for Python. Existing phone, agent and conversation clients must stay pinned to `voiceos==0.8.1.3` until migrated. The 0.9 SDK exposes no transcription-only endpoint.
 
 ## Development
 
