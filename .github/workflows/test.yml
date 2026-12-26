@@ -1,0 +1,31 @@
+name: SDK checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ["3.9", "3.12", "3.14"]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Build and install the wheel
+        run: |
+          python -m pip install --upgrade pip build
+          python -m build
+          python -m pip install dist/*.whl
+          python -m pip check
+          voiceos demo --json
+      - run: python -m unittest discover -s tests -v
+      - name: Check types and package metadata
+        if: matrix.python == '3.12'
+        run: |
+          python -m pip install mypy 'twine>=6.2'
+          python -m mypy src
+          python -m twine check --strict dist/*
