@@ -10,10 +10,10 @@ Give **OS1** a screenshot and a command. Get back one proposed action in the scr
 
 ## Try it in 10 seconds
 
-Install the **0.9 GitHub preview** with Python 3.9 or newer and Git. The PyPI release still serves the previous API.
+Run these commands in a virtual environment using Python 3.9 or newer. OS1 requires SDK version 0.9.0 or later.
 
 ```sh
-python -m pip install git+https://github.com/WakoAI/voiceos-python.git
+python -m pip install voiceos
 python -m voiceos demo
 ```
 
